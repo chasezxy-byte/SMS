@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-container">
+        <div class="login-box">
+            <h2>School Portal Login</h2>
+            <input type="email" id="email" placeholder="Email (admin@school.com)">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboard" style="display: none;">
+        <nav>
+            <h1>Student Management</h1>
+            <button onclick="logout()">Logout</button>
+        </nav>
+
+        <main>
+            <section class="controls">
+                <button class="btn-add" onclick="showAddModal()">+ Add Student</button>
+            </section>
+
+            <table id="student-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Grade</th>
+                        <th>Attendance</th>
+                        <th>Score</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list">
+                    </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

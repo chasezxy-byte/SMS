@@ -1,0 +1,19 @@
+:root {
+    --primary-blue: #003263;
+    --accent-gold: #E5B13A;
+    --light-gray: #f4f4f9;
+}
+
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--light-gray); margin: 0; }
+
+#login-container { height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--primary-blue); }
+.login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 300px; text-align: center; }
+.login-box input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; }
+.login-box button { width: 100%; padding: 10px; background: var(--accent-gold); border: none; font-weight: bold; cursor: pointer; }
+
+nav { background: var(--primary-blue); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+main { padding: 20px 5%; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #eee; color: var(--primary-blue); }
+.btn-add { background: var(--primary-blue); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
