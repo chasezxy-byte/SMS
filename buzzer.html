@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AISS Student Buzzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --disabled: #95a5a6;
+            --bg: #1a1a1a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg);
+            font-family: 'Kantumruy Pro', sans-serif;
+            color: white;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .status-text {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        /* The Buzzer Button */
+        .buzzer-btn {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: none;
+            background: radial-gradient(circle, #ff4b2b, #ff416c);
+            box-shadow: 0 15px 0 #b32d15, 0 20px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s, box-shadow 0.1s;
+            position: relative;
+        }
+
+        .buzzer-btn:active {
+            transform: translateY(10px);
+            box-shadow: 0 5px 0 #b32d15, 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .buzzer-btn:disabled {
+            background: var(--disabled);
+            box-shadow: 0 15px 0 #7f8c8d;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .buzzer-btn.locked {
+            background: #444;
+            box-shadow: 0 15px 0 #222;
+        }
+
+        .btn-text {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* False Start Animation */
+        .shake {
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="status" class="status-text">រង់ចាំសញ្ញា... (Waiting)</div>
+
+    <button id="buzzerBtn" class="buzzer-btn" onmousedown="handlePress()">
+        <span class="btn-text">ចុច!</span>
+    </button>
+
+    <script>
+        // buzzerState: 
+        // 0 = Locked (Countdown 3-2-1)
+        // 1 = Active (Ready to press)
+        // 2 = Pressed (Buzzer triggered)
+        let buzzerState = 0; 
+
+        const statusLabel = document.getElementById('status');
+        const btn = document.getElementById('buzzerBtn');
+
+        function handlePress() {
+            if (buzzerState === 0) {
+                // FALSE START LOGIC
+                triggerFalseStart();
+            } else if (buzzerState === 1) {
+                // SUCCESSFUL BUZZ
+                triggerBuzz();
+            }
+        }
+
+        function triggerFalseStart() {
+            statusLabel.innerText = "ខុសបញ្ជា! (Too Early!)";
+            statusLabel.style.color = "var(--danger)";
+            btn.classList.add('shake');
+            
+            // Short vibration for mobile
+            if (navigator.vibrate) navigator.vibrate(200);
+
+            setTimeout(() => {
+                btn.classList.remove('shake');
+                if (buzzerState === 0) {
+                    statusLabel.innerText = "រង់ចាំសញ្ញា... (Waiting)";
+                    statusLabel.style.color = "white";
+                }
+            }, 1000);
+        }
+
+        function triggerBuzz() {
+            buzzerState = 2;
+            statusLabel.innerText = "អ្នកបានចុចមុនគេ! (Success!)";
+            statusLabel.style.color = "var(--success)";
+            btn.style.background = "var(--success)";
+            btn.style.boxShadow = "0 15px 0 #27ae60";
+            
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+            // Here you would normally send a signal to your server
+            console.log("Buzzer Sent!");
+        }
+
+        // --- Demo Simulation ---
+        // In a real app, this would be controlled by your Arena screen via a server.
+        window.addEventListener('keydown', (e) => {
+            if(e.key === 'u') { // Press 'u' to UNLOCK (Timer hit 0)
+                buzzerState = 1;
+                statusLabel.innerText = "ចុចឥឡូវនេះ! (GO!)";
+            }
+            if(e.key === 'r') { // Press 'r' to RESET
+                location.reload();
+            }
+        });
+    </script>
+</body>
+</html>
